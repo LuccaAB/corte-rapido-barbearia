@@ -1,0 +1,9 @@
+<nav class="abas">
+    <a class="aba {% if aba not in ['agenda', 'administracao'] %}ativa{% endif %}" href="{{ url_for('home') }}">Serviços</a>
+    <a class="aba {% if aba == 'agenda' %}ativa{% endif %}" href="{{ url_for('home', aba='agenda') }}">
+        {% if admin %}Agenda da barbearia{% else %}Meus agendamentos{% endif %}
+    </a>
+    {% if admin %}
+    <a class="aba {% if aba == 'administracao' %}ativa{% endif %}" href="{{ url_for('administracao') }}">Administração</a>
+    {% endif %}
+</nav>

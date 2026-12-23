@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block titulo %}Administração - {{ estabelecimento.nome }}{% endblock %}
+
+{% macro linha_servico(servico) %}
+<tr>
+    <td>{{ servico.nome }}</td>
+    <td>{{ servico.area }}</td>
+    <td>{{ servico.duracao_minutos }} min</td>
+    <td>{{ servico.preco }}</td>
+    <td>
+        <form class="acoes" method="post" action="{{ url_for('ativar_servico', servico_id=servico.id) }}">
+            <a class="botao-pequeno" href="{{ url_for('editar_servico', servico_id=servico.id) }}">Editar</a>
+            <button class="botao-pequeno" type="submit" name="ativo" value="{{ 'nao' if servico.ativo else 'sim' }}">{{ 'Remover' if servico.ativo else 'Reativar' }}</button>
+        </form>
+    </td>
+</tr>
+{% endmacro %}
+
+{% macro linha_profissional(profissional) %}
+<tr>
+    <td>{{ profissional.nome }}</td>
+    <td>
+        <form class="acoes" method="post" action="{{ url_for('remover_profissional', profissional_id=profissional.id) }}">
+            <a class="botao-pequeno" href="{{ url_for('editar_profissional', profissional_id=profissional.id) }}">Editar</a>
+            <button class="botao-pequeno" type="submit">Remover</button>
+        </form>
+    </td>
+</tr>
+{% endmacro %}
+
+{% block conteudo %}
+{% include "topo.html" %}
+
+<main class="conteudo">
+    {% include "avisos.html" %}
+    {% include "abas.html" %}
+
+    <section class="cartao administracao">
+        <div class="titulo-com-botao">
+            <h2>Dados da barbearia</h2>
+            <a class="botao-pequeno" href="{{ url_for('editar_barbearia') }}">Editar</a>
+        </div>
+        <p class="dica">{{ estabelecimento.nome }} · {{ estabelecimento.endereco }} · {{ estabelecimento.telefone }}</p>
+    </section>
+
+    <section class="cartao administracao">
+        <h2>Profissionais</h2>
+        <form class="formulario" method="post" action="{{ url_for('adicionar_profissional') }}">
+            <div>
+                <label for="nome_profissional">Nome</label>
+                <input type="text" id="nome_profissional" name="nome" maxlength="100" required>
+            </div>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <table>
+            {% for profissional in profissionais %}{{ linha_profissional(profissional) }}{% endfor %}
+        </table>
+    </section>
+
+    <section class="cartao administracao">
+        <h2>Bloquear horários</h2>
+        <p class="dica">Use para folga, almoço, férias ou feriado. O período bloqueado não aparece para agendar.</p>
+        <form class="formulario" method="post" action="{{ url_for('adicionar_bloqueio') }}">
+            <div>
+                <label for="bloqueio_profissional">Profissional</label>
+                <select id="bloqueio_profissional" name="profissional_id">
+                    <option value="todos">Todos</option>
+                    {% for profissional in profissionais %}
+                    <option value="{{ profissional.id }}">{{ profissional.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="inicio">Início</label>
+                <input type="datetime-local" id="inicio" name="inicio" required>
+            </div>
+            <div>
+                <label for="fim">Fim</label>
+                <input type="datetime-local" id="fim" name="fim" required>
+            </div>
+            <div>
+                <label for="motivo">Motivo</label>
+                <input type="text" id="motivo" name="motivo" maxlength="100" placeholder="Folga">
+            </div>
+            <button type="submit">Bloquear</button>
+        </form>
+
+        <table>
+            {% for bloqueio in bloqueios %}
+            <tr>
+                <td>{{ bloqueio.profissional }}</td>
+                <td>{{ bloqueio.inicio }} até {{ bloqueio.fim }}</td>
+                <td>{{ bloqueio.motivo }}</td>
+                <td>
+                    <form class="acoes" method="post" action="{{ url_for('remover_bloqueio', bloqueio_id=bloqueio.id) }}">
+                        <button class="botao-pequeno" type="submit">Remover</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td>Nenhum horário bloqueado.</td></tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <section class="cartao administracao">
+        <h2>Serviços</h2>
+        <form class="formulario" method="post" action="{{ url_for('adicionar_servico') }}">
+            <div>
+                <label for="nome_servico">Nome</label>
+                <input type="text" id="nome_servico" name="nome" maxlength="100" required>
+            </div>
+            <div>
+                <label for="area">Área</label>
+                <input type="text" id="area" name="area" list="areas" maxlength="50" required>
+                <datalist id="areas">
+                    {% for area in areas %}<option value="{{ area }}"></option>{% endfor %}
+                </datalist>
+            </div>
+            <div>
+                <label for="duracao">Duração (min)</label>
+                <input type="number" id="duracao" name="duracao" min="5" max="480" required>
+            </div>
+            <div>
+                <label for="preco">Preço (R$)</label>
+                <input type="number" id="preco" name="preco" min="0.01" step="0.01" required>
+            </div>
+            <div>
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" name="descricao" maxlength="255">
+            </div>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <table>
+            {% for servico in servicos if servico.ativo %}{{ linha_servico(servico) }}{% endfor %}
+        </table>
+        <details>
+            <summary>Serviços removidos</summary>
+            <table>
+                {% for servico in servicos if not servico.ativo %}
+                {{ linha_servico(servico) }}
+                {% else %}
+                <tr><td>Nenhum.</td></tr>
+                {% endfor %}
+            </table>
+        </details>
+    </section>
+</main>
+{% endblock %}

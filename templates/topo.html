@@ -1,0 +1,8 @@
+<header class="topo">
+    <a class="marca" href="{{ url_for('home') }}">{{ estabelecimento.nome }}</a>
+    <div class="usuario">
+        <span>Olá, <strong>{{ nome }}</strong></span>
+        {% if admin %}<span class="selo">admin</span>{% endif %}
+        <a class="botao-sair" href="{{ url_for('logout') }}">Sair</a>
+    </div>
+</header>

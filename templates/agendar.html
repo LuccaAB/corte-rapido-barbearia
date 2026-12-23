@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}Agendar {{ servico.nome }} - {{ estabelecimento.nome }}{% endblock %}
+
+{% block conteudo %}
+{% include "topo.html" %}
+
+<main class="conteudo">
+    <a class="voltar" href="{{ url_for('home') }}">← Voltar aos serviços</a>
+
+    <section class="cartao agendamento">
+        <h1>{{ servico.nome }}</h1>
+        <p class="resumo">{{ servico.preco }} · {{ servico.duracao_minutos }} min</p>
+
+        {% include "avisos.html" %}
+
+        <h3>{{ titulo_mes }}</h3>
+        <div class="opcoes">
+            {% for dia in dias %}
+            {% if dia.aberto %}
+            <a class="opcao opcao-dia {% if dia.valor == data %}selecionada{% endif %}"
+               href="{{ url_for('agendar', servico_id=servico.id, data=dia.valor, profissional_id=profissional_id) }}">
+                <span>{{ dia.semana }}</span>
+                <span>{{ dia.numero }}</span>
+            </a>
+            {% else %}
+            <div class="opcao opcao-dia fechado" title="Fechado">
+                <span>{{ dia.semana }}</span>
+                <span>{{ dia.numero }}</span>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <h3>Selecione um profissional</h3>
+        <div class="opcoes">
+            {% for id_profissional, nome_profissional in profissionais %}
+            <a class="opcao opcao-profissional {% if id_profissional|string == profissional_id %}selecionada{% endif %}"
+               href="{{ url_for('agendar', servico_id=servico.id, data=data, profissional_id=id_profissional) }}">
+                <span>{{ nome_profissional[0] }}</span>
+                <span>{{ nome_profissional }}</span>
+            </a>
+            {% endfor %}
+        </div>
+
+        <h3>Horários disponíveis</h3>
+        {% if not data or not profissional_id %}
+            <p class="aviso">Escolha o dia e o profissional para ver os horários disponíveis.</p>
+        {% elif not horarios %}
+            <p class="aviso">Nenhum horário disponível neste dia.</p>
+        {% else %}
+            <form method="post">
+                <input type="hidden" name="data" value="{{ data }}">
+                <input type="hidden" name="profissional_id" value="{{ profissional_id }}">
+                <div class="opcoes">
+                    {% for hora in horarios %}
+                    <label class="horario">
+                        <input type="radio" name="hora" value="{{ hora }}" required>
+                        <span>{{ hora }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <button type="submit">Confirmar agendamento</button>
+            </form>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

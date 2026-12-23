@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Nova senha - {{ estabelecimento.nome }}{% endblock %}
+
+{% block conteudo %}
+<main class="caixa">
+    <h1>Nova senha</h1>
+    <p class="subtitulo">Digite o código enviado para {{ email }}</p>
+
+    {% include "avisos.html" %}
+    {% include "aviso_email.html" %}
+
+    <form method="post">
+        <label for="codigo">Código</label>
+        <input type="text" id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+
+        <label for="senha">Nova senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres" required>
+
+        <label for="confirmar">Confirmar nova senha</label>
+        <input type="password" id="confirmar" name="confirmar" placeholder="Repita a senha" required>
+
+        <button type="submit">Trocar senha</button>
+    </form>
+
+    <p class="rodape"><a href="{{ url_for('esqueci_senha') }}">Pedir outro código</a></p>
+</main>
+{% endblock %}

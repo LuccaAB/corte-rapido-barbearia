@@ -1,0 +1,11 @@
+{% for dia in dias %}
+<div class="jornada">
+    <label>
+        <input type="checkbox" name="trabalha_{{ dia.numero }}" value="sim" {% if dia.trabalha %}checked{% endif %}>
+        {{ dia.nome }}
+    </label>
+    <input type="time" name="inicio_{{ dia.numero }}" value="{{ dia.inicio or dia.sugestao_inicio }}" min="{{ dia.abre }}" max="{{ dia.fecha }}" aria-label="Início na {{ dia.nome }}">
+    <span>até</span>
+    <input type="time" name="fim_{{ dia.numero }}" value="{{ dia.fim or dia.sugestao_fim }}" min="{{ dia.abre }}" max="{{ dia.fecha }}" aria-label="Fim na {{ dia.nome }}">
+</div>
+{% endfor %}

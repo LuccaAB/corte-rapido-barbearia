@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Login - {{ estabelecimento.nome }}{% endblock %}
+
+{% block conteudo %}
+<main class="caixa">
+    <h1>{{ estabelecimento.nome }}</h1>
+    <p class="subtitulo">Entre para agendar seus horários</p>
+
+    {% include "avisos.html" %}
+
+    <form method="post">
+        <label for="email">E-mail</label>
+        <input type="text" id="email" name="email" value="{{ email or '' }}" placeholder="exemplo@email.com" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Sua senha" required>
+
+        {% if erro %}<div class="mensagem erro">{{ erro }}</div>{% endif %}
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p class="rodape"><a href="{{ url_for('esqueci_senha') }}">Esqueci minha senha</a></p>
+    <p class="rodape">Não tem conta? <a href="{{ url_for('cadastro') }}">Cadastre-se</a></p>
+</main>
+{% endblock %}

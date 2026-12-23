@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Editar serviço - {{ estabelecimento.nome }}{% endblock %}
+
+{% block conteudo %}
+{% include "topo.html" %}
+
+<main class="conteudo">
+    <a class="voltar" href="{{ url_for('administracao') }}">← Voltar à administração</a>
+
+    <section class="cartao edicao">
+        <h1>Editar serviço</h1>
+        {% include "avisos.html" %}
+
+        <form method="post">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" value="{{ servico.nome }}" maxlength="100" required>
+
+            <label for="area">Área</label>
+            <input type="text" id="area" name="area" value="{{ servico.area }}" maxlength="50" required>
+
+            <label for="descricao">Descrição</label>
+            <input type="text" id="descricao" name="descricao" value="{{ servico.descricao }}" maxlength="255">
+
+            <label for="duracao">Duração (min)</label>
+            <input type="number" id="duracao" name="duracao" value="{{ servico.duracao }}" min="5" max="480" required>
+
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" name="preco" value="{{ servico.preco }}" min="0.01" step="0.01" required>
+
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

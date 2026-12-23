@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastro - {{ estabelecimento.nome }}{% endblock %}
+
+{% block conteudo %}
+<main class="caixa">
+    <h1>Criar conta</h1>
+    <p class="subtitulo">Primeiro acesso ao site</p>
+
+    <form method="post">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" value="{{ nome or '' }}" placeholder="Seu nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="{{ email or '' }}" placeholder="exemplo@email.com" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres" required>
+
+        <label for="confirmar">Confirmar senha</label>
+        <input type="password" id="confirmar" name="confirmar" placeholder="Repita a senha" required>
+
+        {% if erro %}<div class="mensagem erro">{{ erro }}</div>{% endif %}
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p class="rodape">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+</main>
+{% endblock %}

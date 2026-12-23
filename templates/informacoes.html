@@ -1,0 +1,32 @@
+<section class="cartao informacoes">
+    <div>
+        <h1>{{ estabelecimento.nome }}</h1>
+        <p>{{ estabelecimento.descricao }}</p>
+
+        <h3>Comodidades</h3>
+        <div class="etiquetas">
+            {% for item in comodidades %}<span>{{ item }}</span>{% endfor %}
+        </div>
+
+        <h3>Formas de pagamento</h3>
+        <div class="etiquetas">
+            {% for item in pagamentos %}<span>{{ item }}</span>{% endfor %}
+        </div>
+    </div>
+
+    <div>
+        <h3>Localização</h3>
+        <p>{{ estabelecimento.endereco }}</p>
+
+        <h3>Contato</h3>
+        <p>{{ estabelecimento.telefone }}</p>
+
+        <h3>Horário de atendimento</h3>
+        {% for dia in semana %}
+        <div class="dia-semana {% if dia.hoje %}hoje{% endif %}">
+            <span>{{ dia.dia }}{% if dia.hoje %} <span class="selo">Hoje</span>{% endif %}</span>
+            <span>{{ dia.horario }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Editar barbearia - {{ estabelecimento.nome }}{% endblock %}
+
+{% block conteudo %}
+{% include "topo.html" %}
+
+<main class="conteudo">
+    <a class="voltar" href="{{ url_for('administracao') }}">← Voltar à administração</a>
+
+    <section class="cartao edicao">
+        <h1>Editar barbearia</h1>
+        {% include "avisos.html" %}
+
+        <form method="post">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" value="{{ dados.nome }}" maxlength="100" required>
+
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" maxlength="500">{{ dados.descricao }}</textarea>
+
+            <label for="endereco">Localização</label>
+            <input type="text" id="endereco" name="endereco" value="{{ dados.endereco }}" maxlength="200" required>
+
+            <label for="telefone">Contato</label>
+            <input type="text" id="telefone" name="telefone" value="{{ dados.telefone }}" maxlength="30" required>
+
+            <label for="pagamentos">Formas de pagamento (separe com vírgula)</label>
+            <input type="text" id="pagamentos" name="pagamentos" value="{{ dados.pagamentos }}" maxlength="255">
+
+            <label for="comodidades">Comodidades (separe com vírgula)</label>
+            <input type="text" id="comodidades" name="comodidades" value="{{ dados.comodidades }}" maxlength="255">
+
+            <h3>Horário de atendimento</h3>
+            <p class="dica">Desmarque os dias em que a barbearia não abre. Agendamentos já marcados continuam na agenda.</p>
+            {% include "dias_horarios.html" %}
+
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
+</main>
+{% endblock %}
